@@ -24,10 +24,17 @@
 	st    = status -sb
 	incoming = ! git fetch && git lg ..origin/main
 	outgoing = ! git fetch && git lg origin/main..
+    #
+    # Workflow for website changes:
+    #  1. start with "git sync" to make work branch read
+    #  2. edit, then "git up" periodically, until ready to do
+    #  3. "git pr" to create pull request; don't edit until PR is merged
+    #
+    # Then go to step 1 for next edits.
 	# Sync upstream main into local main and reset the work branch
-	sync = ! git checkout main && git pull upstream main && git push origin main && git checkout -B work
+	sync = ! git checkout main && git pull upstream main && git push origin main && git checkout -B work && git up
 	# Safely force-push recycled work branch to GH fork (overwrite old stuff)
-	up = push --force-with-lease
+	up = push --force-with-lease origin work
 	# Open Pull Request to upstream using existing commit messages; don't run
 	# if a PR is still open or it wipes "work" branch ("git reflog" might help)
 	pr = !gh pr create --fill
